@@ -125,7 +125,7 @@
             * pod을 죽였는데, 서비스는 잘돌아간다 (?) 내가 잘못들은거같음….. <—————————————
     * www.facebook.com/groups/chaosengkorea
 
-## 5. 딥다이브: immutable Kubernetes architecture
+## 4. 딥다이브: immutable Kubernetes architecture
 > 설명
 
 - 정리
