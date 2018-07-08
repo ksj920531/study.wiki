@@ -117,15 +117,16 @@
 
 ## 5. TACO
 > 설명 필요
-
-- 오픈스택 구축과정과 문제점들이 존재한다.
-- 사용에 따라 네트워크 configuration 등 어떻게 구성할지, 어떤 vendor에 의해 해야할지... 여러가지 고민
-- openstack 구조를 보면, 서비스간에는 API로 통신하고, 서비스내 컴포넌트들은 MQ로 구성되어있음
-- TACO = Openstack + Kubernates(컨테이너 오케스트레이션) + Docker(컨테이너 기술) + Helm(자동화 기술)
-- CI
-  - Cookiemonster 사용하면 컨테이너 내에서 장애환경을 만들수있는 시물레이션 툴을 사용
-    - SKT에서 개발한 오픈소스 (https://github.com/sktelecom-oslab/cookiemonster)
-  - 동시에 Rally 테스트 실행 (서비스의 정상작동 확인)
-- CD
-  - Ariship의 armada를 사용
-  - 오케스트레이션 해주는 배포 툴
+  
+- 정리
+  - 오픈스택 구축과정과 문제점들이 존재한다.
+  - 사용에 따라 네트워크 configuration 등 어떻게 구성할지, 어떤 vendor에 의해 해야할지... 여러가지 고민
+  - openstack 구조를 보면, 서비스간에는 API로 통신하고, 서비스내 컴포넌트들은 MQ로 구성되어있음
+  - TACO = Openstack + Kubernates(컨테이너 오케스트레이션) + Docker(컨테이너 기술) + Helm(자동화 기술)
+  - CI
+    - Cookiemonster 사용하면 컨테이너 내에서 장애환경을 만들수있는 시물레이션 툴을 사용
+      - SKT에서 개발한 오픈소스 (https://github.com/sktelecom-oslab/cookiemonster)
+    - 동시에 Rally 테스트 실행 (서비스의 정상작동 확인)
+  - CD
+    - Ariship의 armada를 사용
+    - 오케스트레이션 해주는 배포 툴
