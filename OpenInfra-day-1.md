@@ -1,4 +1,19 @@
+## 세션 정리
+> 첫날에는 오픈스택과 관련한 세미나들이 많았습니다. <br>거의다 kubernate 기반으로 동작하는 패키지이며, 세션정리 및 ppt 파일 첨부합니다 :)
 
+- ppt 첨부
+
+|세션명|PPT|
+|----|---|
+|1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보||
+|2. IaaS에서 PaaS로의 고도화 여정||
+|3. 오픈스택기반 온프레미스 및 멀티클라우드 연동 사례: IXcloud KDX||
+|4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안||
+|5. TACO ||
+|6. Neutron LBaaS 어디까지 왔니? Octavia 소개||
+|7. 컨테이너 시대에 딱 맞는 매니코어 기반의 ARM 서버||
+
+***
 
 ## 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
 > Docker Volume은 디폴트로 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어질수 있다. persistence를 위해 외장스토리지를 사용하여 볼륨을 관리한다 (예로, NetApp docker volume plugin (Trident)). <br>
