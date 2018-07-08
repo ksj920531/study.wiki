@@ -1,33 +1,26 @@
-- [01] kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
+## kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
 > Docker Volume은 디폴트로 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어질수 있다. persistence를 위해 외장스토리지를 사용하여 볼륨을 관리한다 (예로, NetApp docker volume plugin (Trident)). <br>
 위의 내용을 kubernate 환경에서 볼륨 배포와 관리하는 방안에 대한 세미나이다.
 
 - 정리
-    - 데이터가 heavy한 AI, machine learning도 컨테이너화로 이루어지고 있음
-    - 컨테이너 도입시 데이터 관리에 따른 이슈가 제일큼
-    - docker volume은 로컬디스크에 저장되며, 호스트 장애시 데이터 유실이 따른 위험이 있다. (다른 호스트로 쉽게 마이그레이션이 어려움)
-        - 예시로 NetApp docker volume plugin (Trident)
-    - 쿠버네티스도 swarm의 하는역할들을 다 지원하는데, 어떤게 더 장점이지?
-        - 컨테이너 사용자의 60퍼센트 사용
-        - docker volume과 동일하게 kubernates의 volume을 지원한다.
-            - 제공하는 플러그인: iSCSL, NFS, Cinder, 등등
-            - static provisioning
-                - PV를 생성(ex. NFS 볼륨만든다) -> PVC(개발자)가 rw/ro 모드로 볼륨이 필요해 -> PV 컨트롤러가 수행 (자원낭비가 됨)
-            - 그래서 netapp의 dynamic 지원 (Trident)
-                - Trident는 kuber의 dynamic provisioning을 지원 (Admin의 개입없이 user가 volume 배포)
-                - PVC 복제
-                - PV를 생성할 필요가 없다
+    - 컨테이너 도입시 데이터 관리에 따른 이슈가 제일크다.
+    - 쿠버네티스 사용
+      - PV(Persistent Volume): 벡엔더 스토리지로 구성 (NFS, Azure 등)하며, 스토리지 볼륨에 연결정보 포함
+      - PVC(Persistent Volume Claim): 데이터 저장장치를 요청하기위해 사용자가 생성하며, 사용자 선택을 위한 access mode 등 표기됨 
+      - Trident plug-in 설명
+        - NetApp docker volume plugin
+        - dynamic provisioning 지원 (어드민의 개입없이 사용자가 volume 배포)
+        - 빠른 데이터 복제 가능
+        - ro/rw access mode 지원
+        - PV를 생성할 필요가 없음
         - StorageClass (IOPS limit 제한할수있다)
+      - 그럼 static provisioning 이란?
+        - PV를 생성(ex. NFS에 볼륨만든다) -> PVC(사용자)가 rw/ro 모드로 볼륨이 필요해 -> PV 컨트롤러가 수행
     - Trident plug-in을 이용한 NFS 가용성 테스트
-        - 컨테이너에서 shared 볼륨을 사용하기위해 NFS 스토리지를 사용했다.
-        - kuber에서 pod
-        - h/w 장애 유발시 어떻게 데이터를 들고가는지 확인함
-        - kuber의 Trident를 통해서 storage class를 정의하게 된다. (직접 storage class를 정의하는것이 아니다)
-        - pod가 생기는 동시에 PV, PVC 생성됨을 확인 가능 (policy: bound 의미는 컨테이너에서 연결이 가능하다라는 뜻)
-    - Trident 서비스 가용성 검증
-        - kuber안에 pod라는게 설치되는데, 디폴트로 trident namespace를 가게 된다.
-        - 그럼 pod가 죽으면 서비스가 어떻게될까?
-            - 새로운 trident가 기동하며, 이전의 storage를 물고 올라간다
+      - pod가 죽을경우 새롭게 Trident 기동하면서, 이전의 storage를 물고 생성된다.
+      - h/w 장애 유발시 어떻게 데이터를 들고가는지 확인
+      - kuber의 Trident를 통해서 storage class를 정의하게 된다. (직접 storage class를 정의하는것이 아니다)
+      - pod가 생기는 동시에 PV, PVC 생성됨을 확인 가능 (policy: bound 의미는 컨테이너에서 연결이 가능하다라는 뜻)
     - H/W 장애 유발
         - 노드 셧다운
             - 자동으로 다른노드에 생성되는것을 확인 (서비스 문제 없음)
@@ -37,3 +30,24 @@
             - defaul-option=hard_mount로 되어있는데, hang과 cpu 과부하가 발생하면 생김 (운영적인 면에서는 굳이 hard-mount를 사용해야할까?)
         - 스토리지 다운
             - 컨트롤러를 이중화 (second로 넘어가는것을 확인)
+
+
+
+
+## laaS에서 paaS로의 고도화 여정
+> 인프라 확장과 관리는 좋아졌지만, 여전히 개발자 관점에서는 "개발, 테스트, 운영환경 간 호환성 문제" 등의 불편함들이 있다.
+
+- 정리
+    - 인프라 관점은 줄어들었지만, 소프트웨어 라이센스 비용은 줄어들었을까?
+    - 소프트웨어 개발 비용은 절감되었는가?
+      - 노드에 설치하고 세팅하는 작업이 필요함 (노드별 설정값 다름)
+      - 설치 사례중, 물리노드가 아닌 vm위에 설치해달라 요구사항도 있음
+      - 개발, 테스트, 운영 환경 간 호환성 문제가 계속 발생됨
+      - 기능요구가 많아지기때문에 배포 힛수가 더많아지고 증가한다.
+    - container 관리 자동화 도구
+        - mesos, kubernates, docker swarm
+    - paaS로 가려면 어떤것이 추가적으로 더필요하나? (docker + kubernate를 가지고 있다면?)
+        - 모니터링(성능모니터링, 로그분석), 관리(프로젝트 외 컨테이너 저장소 등), 개발과 관련된 형상관리 배포도구
+    - 프로젝트 아코디언 개발
+        - 서비스 중단없이 배포 & 확장 + 미들웨어 및 인프라 관리(kuber, docker)
+        - private과 public 클라우드도 지원한다.
