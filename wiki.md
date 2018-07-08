@@ -1,3 +1,5 @@
+
+
 ## 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
 > Docker Volume은 디폴트로 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어질수 있다. persistence를 위해 외장스토리지를 사용하여 볼륨을 관리한다 (예로, NetApp docker volume plugin (Trident)). <br>
 위의 내용을 kubernate 환경에서 볼륨 배포와 관리하는 방안에 대한 세미나이다.
@@ -116,13 +118,13 @@
 
 
 ## 5. TACO
-> 설명 필요
+> "TACO"는 기존의 오픈스택이 가진 복잡성을 해결하기 위해 만든 프로젝트이다. 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA 안전성)를 통해 안정적인 오픈스택을 제공한다.
   
 - 정리
-  - 오픈스택 구축과정과 문제점들이 존재한다.
-  - 사용에 따라 네트워크 configuration 등 어떻게 구성할지, 어떤 vendor에 의해 해야할지... 여러가지 고민
+  - TACO란?
+    - Openstack + Kubernates(컨테이너 오케스트레이션) + Docker(컨테이너 기술) + Helm(자동화 기술)
+  - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재 (네트워크 configuration 어떻게 구성할지 등의 고민)
   - openstack 구조를 보면, 서비스간에는 API로 통신하고, 서비스내 컴포넌트들은 MQ로 구성되어있음
-  - TACO = Openstack + Kubernates(컨테이너 오케스트레이션) + Docker(컨테이너 기술) + Helm(자동화 기술)
   - CI
     - Cookiemonster 사용하면 컨테이너 내에서 장애환경을 만들수있는 시물레이션 툴을 사용
       - SKT에서 개발한 오픈소스 (https://github.com/sktelecom-oslab/cookiemonster)
