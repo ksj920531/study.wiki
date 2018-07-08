@@ -83,33 +83,32 @@
 
 
 ## 4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안
-> 설명
+> 
 
 - 정리
     - 클라우드의 성능을 어떻게 끌어올렸는지? 보안은?
     - 초기에 Linux Bridge + open vSwitch로 사용 (하지만, 게임은 고성능 패킷처리때문에 DPDK-OVS 사용)
-        - native-obs: 모든코어가 네트워크에 참여 (어플리케이션도 참여)
-            - 최종적으로 VM으로 도달
-        - dpdk-ovs: 특정 코어만을 할당하여 네트워크 사용함
-            - PMD를 통해 user-space로 바로 도달 (kernel space에 도달안함)
-            - context swiching에 도달하지 않기떄문에 성능 향상
-            - VM에 코어를 할당하는수가 줄어들긴한다.
-        - linux-bridge, dpdk-bridge
-        - 방화벽 구성
-            - iptable 이용한 방화벽 구성
-                - user space 만을 사용하여 트래픽 제어 불가능
-            - switch에 방화벽 구성
-                - host 내부에서 흐르는 트래픽은 제어를 할수없음
-            - openflow를 활용한 구성
-                - l2모드에서도 트래픽 제어 가능
-                - host 내부에서 흐르는 트래픽 제어 가능
-        - conntrack 테이블에 등록이 되어있지 않다는 의미는 패킷이 처음 접한다는 의미
-        - 병목의 원인은?
-            - EMC라는 내부에 캐시가 있는데
-                - NIC으로 들어온 패킷 -> EMC 내부에 해당 hash값이 있는 패킷정보 확인 -> 체크가 되지 못했을경우 -> datapath classifier -> 못할경우 -> ofproto classifier 최종적으로 결정
-                - 대략의 cache miss 발생
-            - 성능테스트 환경설정 변경
-                - EMC Size (8192 -> 16384): 디도스가 아닌이상 들어오기 힘든 트래픽
-                - cache entry가 560MB 정도 잡았기에, 2배 늘린다고 해서 메모리에 큰 위협을 주지는 않는다
-        - [질문]
-            - dpdk ovs는 안정성 이슈가 많다.
+      - native-obs: 모든코어가 네트워크에 참여 (어플리케이션도 참여)
+        - 최종적으로 VM에 도달
+      - dpdk-ovs: 특정 코어만을 할당하여 네트워크 사용함
+        - PMD를 통해 user-space로 바로 도달 (kernel space에 도달안함)
+        - context swiching에 도달하지 않기떄문에 성능 향상
+        - VM에 코어를 할당하는수가 줄어들긴한다.
+      - linux-bridge, dpdk-bridge
+      - 방화벽 구성
+        - iptable 이용한 방화벽 구성
+          - user space 만을 사용하여 트래픽 제어 불가능
+        - switch에 방화벽 구성
+          - host 내부에서 흐르는 트래픽은 제어를 할수없음
+        - openflow를 활용한 구성
+          - l2모드에서도 트래픽 제어 가능
+          - host 내부에서 흐르는 트래픽 제어 가능
+      - 병목의 원인은?
+        - EMC라는 내부에 캐시가 있는데
+          - NIC으로 들어온 패킷 -> EMC 내부에 해당 hash값이 있는 패킷정보 확인 -> 체크가 되지 못했을경우 -> datapath classifier -> 못할경우 -> ofproto classifier 최종적으로 결정
+          - 대략의 cache miss 발생
+         - 성능테스트 환경설정 변경
+          - EMC Size (8192 -> 16384): 디도스가 아닌이상 들어오기 힘든 트래픽
+          - cache entry가 560MB 정도 잡았기에, 2배 늘린다고 해서 메모리에 큰 위협을 주지는 않는다
+       - Q&A
+         - dpdk ovs는 안정성 이슈가 많다.
