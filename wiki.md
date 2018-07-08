@@ -137,7 +137,7 @@
 > 오픈스택의 로드밸런스 솔루션을 위한 octavia 소개이다.
 
 - 정리
-  - LBaaS: 서비스처럼 로드밸런서를 제공한다.
+  - LBaaS
      - 디바이스 드라이버는 기본 HAProxy
      - v1
        - http, tcp 로드밸런싱 지원
@@ -147,7 +147,7 @@
        - 리스너를 통해 하나의 LB에 다수의 포트 생성가능
        - TLS 연결 지원
      - Neutron이 커져서 분리하게되어, LBaaS가 없어짐
-  - Octavia: 서비스처럼 로드밸런서를 제공한다
+  - Octavia
      - 사용자가 직접 scale out이 가능함
      - LBaaS 프로젝트에서 파생
      - x-forward-for=enable하면 cli_ip를 확인할수 있음
