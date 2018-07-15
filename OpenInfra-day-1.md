@@ -103,38 +103,42 @@
 </details>
 
 ## 4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안
-> 클라우드 성능을 올리기 위한 방법과, 보안을 위한 방화벽은 어떻게 구성하였는지 설명한다.
+> 클라우드 성능을 올리기 위한 방법, 보안을 위해 어떻게 방화벽을 구성하였는지에 대한 세미나이다.
 
+**발표자료 업로드 X**
 <details>
     <summary>내용 펼쳐보기</summary>
 
-- 정리
-    - 클라우드의 성능을 어떻게 끌어올렸는지? 보안은?
-    - 초기에 Linux Bridge + open vSwitch로 사용 (하지만, 게임은 고성능 패킷처리때문에 DPDK-OVS 사용)
-      - native-obs: 모든코어가 네트워크에 참여 (어플리케이션도 참여)
-        - 최종적으로 VM에 도달
-      - dpdk-ovs: 특정 코어만을 할당하여 네트워크 사용함
-        - PMD를 통해 user-space로 바로 도달 (kernel space에 도달안함)
-        - context swiching에 도달하지 않기떄문에 성능 향상
-        - VM에 코어를 할당하는수가 줄어들긴한다.
-      - linux-bridge, dpdk-bridge
-    - 방화벽 구성
-        - iptable 이용한 방화벽 구성
-          - user space 만을 사용하여 트래픽 제어 불가능
-        - switch에 방화벽 구성
-          - host 내부에서 흐르는 트래픽은 제어를 할수없음
-        - openflow를 활용한 구성
-          - l2모드에서도 트래픽 제어 가능
-          - host 내부에서 흐르는 트래픽 제어 가능
-    - 병목의 원인은?
-        - EMC라는 내부에 캐시가 있는데
-          - NIC으로 들어온 패킷 -> EMC 내부에 해당 hash값이 있는 패킷정보 확인 -> 체크가 되지 못했을경우 -> datapath classifier -> 못할경우 -> ofproto classifier 최종적으로 결정
-          - 대략의 cache miss 발생
-         - 성능테스트 환경설정 변경
-          - EMC Size (8192 -> 16384): DDOS가 아닌이상 들어오기 힘든 트래픽
-          - cache entry가 560MB 정도 잡았기에, 2배 늘린다고 해서 메모리에 큰 위협을 주지는 않는다
-     - Q&A
-         - dpdk ovs는 안정성 이슈가 많다.
+- 클라우드 성능 향상
+  - 초기에는 "Linux Bridge + open vSwitch"로 사용했지만, 게임은 고성능 패킷처리로 인해 DPDK-OVS 사용
+  - 용어 설명
+    - **DPDK-OVS:** 특정 코어만을 할당하여 네트워크 사용함
+      - PMD를 통해 user-space로 바로 도달 (kernel space에 도달안함)
+      - context swiching에 도달하지 않기떄문에 성능 향상
+      - VM에 코어를 할당하는수 줄어듬
+        - linux-bridge, dpdk-bridge
+    - **Native-OVS:** 모든 코어가 네트워크에 참여
+      - 최종적으로 VM에 도달
+- 방화벽 구성
+  - 아래의 3가지 방법으로 모두 테스트 수행
+  - iptable 이용한 방화벽 구성
+    - user space 만을 사용하여 트래픽 제어 불가능
+  - switch에 방화벽 구성
+    - host 내부에서 흐르는 트래픽은 제어 불가능
+  - openflow를 활용한 구성
+    - l2모드에서 트래픽 제어 가능
+    - host 내부에서 흐르는 트래픽 제어 가능
+- 병목의 원인은?
+  - EMC라는 내부 캐시로 인해 원인발생
+    - (1) NIC으로 들어온 패킷
+    - (2) EMC 내부에 패킷에 대한 hash값이 있는지 확인
+    - (3) 없을경우 datapath classifier 확인
+    - (4) 없을경우 ofproto classifier에서 최종 결정
+    - 결론은 대량의 cache miss 발생
+  - 성능테스트로 인해 환경설정값 변경
+    - EMC Size를 "8192 -> 16384"로 변경
+      - 디도스가 아닌이상 들어오기 힘든 트래픽이기 때문이다.
+    - cache entry가 560MB 정도 잡았기에, 2배 늘린다고 해서 메모리에 큰 위혐 주지않음
 
 </details>
 
