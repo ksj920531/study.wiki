@@ -197,8 +197,5 @@
 * 결론
   * 오래된 kubernates는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있다.
   * linux kernel의 버전이 4.9여야 제공한다.
-* Q&A
-  * kubeadmin이 하는일은?
-    * 이미지 pull하거나, certificate를 만드는데 사용 (직접 한다면 kuberadmin이 없어도 가능)
  
 </details>
