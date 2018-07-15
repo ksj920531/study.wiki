@@ -1,46 +1,53 @@
 ## 세션 정리
 > 둘째날에는 kubernate 관련 세미나들이 많았습니다. 세션정리 및 ppt 파일 첨부합니다.
+- 스케줄표 참고: https://www.openinfradays.kr/
 
 ***
 
-## 1. Mesos to Kubernetes, cloud native 서비스를 위한 여정
-> 설명필요
+### 1. Mesos to Kubernetes, cloud native 서비스를 위한 여정
+> cloud native 어플리케이션 설계시 고려되어야 할 것들에 대해 공유하는 세미나다.
 
-- 정리
-    * mesos vs kubernetes
-        * 주도권이 mesosphere로 넘어가면서 신규버전 서비스를 위해서 DC/OS로 신규 구성 필요
-        * 쿠베네티스에 동작하면 마이그레이션도 편하다는 장점
-        * 운영 편의성과 오픈소스 생태계가 큰 장점
-        * kubernates 장점
-            * local proxy 기능을 이용한 디버깅
-                * 서비스 참여중이던 pod 격리가능
-                * pod(컨테이너)의 로그를 볼수있다 (시나리오는 웹으로 access한 로그)
-                * pod가 떠있는 ip, port 없이도 웹으로 접속가능 (local로 port-forwarding 통해서)
-                * 장애복구시 등급이 높은애들부터 살리기에 유용 (서로 먼저 살아나려고 하지않음)
-            * cloud native pattern
-                * ms 아키텍처에는 유레카라는 애가 
-                * 쿠버네이트가 서비스와 replica 정보를 가질수있으니, 유레카라는 애가 없어도 가능. (오케스트레이션에 넘기는것도 가능)
-                * pod 컨테이너끼리 볼륨 share 가능
-                * 컨테이너 설계
-                    * HOP
-                        * 오케스트레이트가 pod 상태를 볼수있는게 필요
-                        * 컨테이너는 살아있는데, 트래픽이 받을 준비가 아직 안됬다는 API 제공 (헬스체크)
-                        * 컨테이너 안에서 파일로 로그를 쌓으면?
-                            * 호스트와 disk 공유를 하기떄문에 리밋이 없으면 호스트 장애가 일어난다
-                            * -> stderr,, stdout으로 보내면 오케스트레이터가 자동으로 log 쌓는게 가능 (잘 모르겠는...)
-                        * LCP (Life-cycle conformance principle)
-                            * SIGTERM / SIGKILL 처리 필요
-                            * TERM 처리가 없으면 Task를 유실하고 그냥 종료 (graceful이 안됨)
-                            * 쿠버네티스 경우 Prestop / PostStart 으로 활용 가능
-                        * 컨테이너 오케스트레이션만으로는 부족하다.
-                        * 어플리케이션의 cloud Native로의 변화 필요
-            * Resource별 event tracking
-                * marathon의 경우 image pull이나 리소스가 없어서 스케줄링에 실패했을떄 waiting 상태로 기다리고 있음
-            * native 기반으로 젠킨스, 카프카 등등을 지원하게 됨
-    * tag 릴리즈가 되면 git webhook 사용해서 자동빌드를 함
+<details>
+  <summary>
+<br>
 
-## 2. Kubicorn - Building Simple Kubernetes Infrastructure
+* **발표자료 없음**
+* mesos, kubernetes 설명
+  * mesosphere은 신규버전 서비스를 위해서 DC/OS로 구성 필요
+  * kuberates에 동작하면 마이그레이션 편한 장점
+  * kubernates는 운영 편의성과 오픈소스 생태계가 큰 장점
+  * kubernates 기능
+    * local proxy 기능을 이용한 디버깅
+      * 서비스 참여중이던 pod 격리가능
+      * pod 로그 확인가능 (웹으로 access한 로그도 포함)
+      * pod가 떠있는 ip, port 없이도 웹으로 접속가능 (local로 port-forwarding 통해서 가능)
+      * 장애복구시 등급이 높은 애들부터 살리기 유용
+* cloud native 어플리케이션 설계시 고려되어야할 항목
+  * kubernates가 서비스와 replica 정보를 가질수있으니, 유레카 없어도 가능하다.
+  * pod 컨테이너끼리 볼륨 share 가능
+  * 컨테이너 설계
+    * 오케스트레이트가 pod 상태 볼수있는 기능 필요
+    * 헬스체크 API 제공
+    * 컨테이너 안에서 파일로 로그를 쌓으면?
+       * 호스트와 disk 공유 하므로, 만약 limit이 없으면 호스트 장애 발생
+    * LCP (Life-cycle conformance principle)
+      * SIGTERM / SIGKILL 처리 필요 (TERM 처리가 없으면 Task를 유실하고 종료)
+      * 쿠버네티스는 Prestop / PostStart 으로 활용 가능
+    * 컨테이너 오케스트레이션 만으로 부족함
+    * 어플리케이션의 cloud Native로의 변화 필요
+    * Resource별 event tracking
+       * marathon의 경우 image pull이나 리소스가 없어서 스케줄링에 실패했을때 waiting 상태로 기다림
+    * native 기반으로 jenkins, kafka 등을 지원하게 됨
+    * tag 릴리즈가 되면 git webhook 사용해서 자동빌드 수행
+</details>
+<br><br>
+
+### 2. Kubicorn - Building Simple Kubernetes Infrastructure
 > 설명
+
+<details>
+  <summary>
+<br>
 
 - 정리
     * 쿠버네티스 구조
@@ -87,9 +94,15 @@
           * 젠킨스 명령을 통해서 stage 완료되면 staging에 배포해주는 커맨드 지원
       * heapster: cpu 및 메모리 정보 모니터링
 
+</details>
+<br><br>
 
 ## 3. KuberMonkey를 통한 Chaos 엔지니어링 실전 운영하기
 > 설명
+
+<details>
+  <summary>
+<br>
 
 - 정리
     * 실서비스에 장애를 주입하여, 출시전 테스트에서 드러나지 않은 아키텍처 상의 문제를 드러내는것
@@ -127,9 +140,15 @@
             * 간단하게 pot만 죽이는 경우
             * pod을 죽였는데, 서비스는 잘돌아간다 (?) 내가 잘못들은거같음….. <—————————————
     * www.facebook.com/groups/chaosengkorea
+</details>
+<br><br>
 
 ## 4. 딥다이브: immutable Kubernetes architecture
 > 설명
+
+<details>
+  <summary>
+<br>
 
 - 정리
     * linuxkit이 작년에 발표된 이후로 kubernetes 아키텍처 고민
@@ -200,3 +219,5 @@
             * kubeadmin이 하는일이 이미지 떙겨오거나, certificate를 만드는데 <-- 이걸 손으로 한다면 kuberadmin이 없어도 됨
     * Q&A
         * 맥에서 네트워크에 접근할수없어서 vpan을 통해 네트워크를 관리하고 있음
+
+</details>
