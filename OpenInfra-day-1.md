@@ -144,40 +144,48 @@
 
 
 ## 5. TACO
-> "TACO"는 기존의 오픈스택이 가진 복잡성을 해결하기 위해 만든 프로젝트이다. 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA 안전성)를 통해 안정적인 오픈스택을 제공한다.
+> "TACO"는 기존의 오픈스택이 가진 복잡성을 해결하기 위해 만든 프로젝트이다. <br>
+TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA 안전성)를 지원하며 안정적인 오픈스택을 제공한다.
   
-- 정리
-  - TACO란?
-    - Openstack + Kubernates(컨테이너 오케스트레이션) + Docker(컨테이너 기술) + Helm(자동화 기술)
-  - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재 (네트워크 configuration 어떻게 구성할지 등의 고민)
-  - openstack 구조를 보면, 서비스간에는 API로 통신하고, 서비스내 컴포넌트들은 MQ로 구성되어있음
+<details>
+   <summary>내용 펼쳐보기</summary>
+
+- why?
+  - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재한다. 
+    - 네트워크 설정값을 어떻게 구성할지 등에 대한 고민
+- TACO 설명
+  - Openstack + Kubernates + Docker + Helm(자동화 기술)로 구성된다.
+  - openstack 구조를 살펴보면, 서비스간에는 API로 통신 + 서비스내 컴포넌트들은 MQ로 구성
   - CI
-    - Cookiemonster 사용하면 컨테이너 내에서 장애환경을 만들수있는 시물레이션 툴을 사용
+    - 컨테이너 내에서 장애환경을 만들수있는 Cookie monster툴 사용
       - SKT에서 개발한 오픈소스 (https://github.com/sktelecom-oslab/cookiemonster)
-    - 동시에 Rally 테스트 실행 (서비스의 정상작동 확인)
+    - 동시에 서비스의 정상작동여부 확인
   - CD
-    - Ariship의 armada를 사용
-    - 오케스트레이션 해주는 배포 툴
+    - 배포툴은 Ariship의 armada 사용
+</details>
 
 ## 6. Neutron LBaaS 어디까지 왔니? Octavia 소개
-> 오픈스택의 로드밸런스 솔루션을 위한 octavia 소개이다.
+> 오픈스택에서 로드밸런스 솔루션을 위한 octavia 설명이다.
 
-- 정리
-  - LBaaS
-     - 디바이스 드라이버는 기본 HAProxy
-     - v1
-       - http, tcp 로드밸런싱 지원
-       - 상용 벤더와의 연동을 위한 드라이버 지원
-     - v2
-       - L7 컨텐츠 스위칭, 리스터 추가, pool sharing (기존에는 virtual ip당 pool이 하나 존재함)
-       - 리스너를 통해 하나의 LB에 다수의 포트 생성가능
-       - TLS 연결 지원
-     - Neutron이 커져서 분리하게되어, LBaaS가 없어짐
-  - Octavia
-     - 사용자가 직접 scale out이 가능함
-     - LBaaS 프로젝트에서 파생
-     - x-forward-for=enable하면 cli_ip를 확인할수 있음
-     - VM 하나당 proxy가 생김 (scale out 유연)
+<details>
+   <summary>내용 펼쳐보기</summary>
+
+- LBaaS 설명
+  - Octavia 프로젝트는 LBaaS에서 파생되었다.
+    - 디바이스 드라이버는 HAProxy
+  - v1
+    - http, tcp 로드밸런싱 지원
+    - 상용 벤더 연동을 위한 드라이버 지원
+  - v2
+    - L7 스위칭, listener 추가, pool sharing (기존에는 virtual ip당 pool이 하나 존재함) 지원
+    - listener를 통해 하나의 LB에 다수의 포트 생성가능
+- Octavia
+  - 사용자가 직접 scale out 가능
+  - LBaaS 프로젝트에서 파생
+  - x-forward-for=enable하면 client_ip를 확인 가능
+  - VM 하나당 proxy 생성
+
+</details>
 
 
 ## 7. 컨테이너 시대에 딱 맞는 매니코어 기반의 ARM 서버
