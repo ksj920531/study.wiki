@@ -42,8 +42,8 @@
 </details>
 <br><br>
 
-### 2. Kubicorn - Building Simple Kubernetes Infrastructure
-> kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
+### 2. Kubernetes User Group: Kubernetes for Beginner
+> kubernates 전반적인 설명과, kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
 
 <details>
   <summary>내용 정리</summary>
