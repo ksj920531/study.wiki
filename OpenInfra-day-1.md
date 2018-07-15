@@ -16,39 +16,42 @@
 ***
 
 ## 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
-> Docker Volume은 디폴트로 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어질수 있다. persistence를 위해 외장스토리지를 사용하여 볼륨을 관리한다 (예로, NetApp docker volume plugin (Trident)). <br>
-위의 내용을 kubernate 환경에서 볼륨 배포와 관리하는 방안에 대한 세미나이다.
+> Docker Volume은 디폴트로 로컬디스크에 저장되므로 호스트 장애시 데이터 유실로 이루어질수 있다. 그래서 persistence를 위해 외장스토리지(NetApp docker volume plugin. Trident)를 사용하여, kubernate 환경에서 배포 및 관리하는 세미나이다.<br>
 
-- 정리
-    - 컨테이너 도입시 데이터 관리에 따른 이슈가 제일크다.
-    - 쿠버네티스 사용
-      - PV(Persistent Volume): 벡엔더 스토리지로 구성 (NFS, Azure 등)하며, 스토리지 볼륨에 연결정보 포함
-      - PVC(Persistent Volume Claim): 데이터 저장장치를 요청하기위해 사용자가 생성하며, 사용자 선택을 위한 access mode 등 표기됨 
-      - Trident plug-in 설명
-        - NetApp docker volume plugin
-        - dynamic provisioning 지원 (어드민의 개입없이 사용자가 volume 배포)
-        - 빠른 데이터 복제 가능
-        - ro/rw access mode 지원
-        - PV를 생성할 필요가 없음
-        - StorageClass (IOPS limit 제한할수있다)
-      - 그럼 static provisioning 이란?
-        - PV를 생성(ex. NFS에 볼륨만든다) -> PVC(사용자)가 rw/ro 모드로 볼륨이 필요해 -> PV 컨트롤러가 수행
-    - Trident plug-in을 이용한 NFS 가용성 테스트
-      - pod가 죽을경우 새롭게 Trident 기동하면서, 이전의 storage를 물고 생성된다.
-      - h/w 장애 유발시 어떻게 데이터를 들고가는지 확인
-      - kuber의 Trident를 통해서 storage class를 정의하게 된다. (직접 storage class를 정의하는것이 아니다)
-      - pod가 생기는 동시에 PV, PVC 생성됨을 확인 가능 (policy: bound 의미는 컨테이너에서 연결이 가능하다라는 뜻)
-    - H/W 장애 유발
-        - 노드 셧다운
-            - 자동으로 다른노드에 생성되는것을 확인 (서비스 문제 없음)
-        - 네트워크 다운
-            - 네트워크 단절이 되면 nfs hang 현상이 발생 (실제 다 hang이 걸리게 됨)
-            - 네트워크 문제가 생겼던 pod만 문제가 생겼지만, 다른 노드에서는 정상적으로 되는것을 확인
-            - defaul-option=hard_mount로 되어있는데, hang과 cpu 과부하가 발생하면 생김 (운영적인 면에서는 굳이 hard-mount를 사용해야할까?)
-        - 스토리지 다운
-            - 컨트롤러를 이중화 (second로 넘어가는것을 확인)
+<details>
+   <summary>내용 펼쳐보기</summary>
 
-
+- why?
+  - docker volume은 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어진다.
+  - 외장스토리지를 사용하여 persistence를 지원해야한다.
+- kubernate를 사용한 볼륨관리
+  - **PV(Persistent Volume):** 벡엔더 스토리지로 구성 (NFS, Azure 등)과 볼륨 연결정보 포함
+  - **PVC(Persistent Volume Claim):** 데이터 저장장치를 요청하기위해 사용자가 생성하며, 사용자 선택을 위한 access mode 표기 
+- Trident plug-in 설명
+  - NetApp docker volume plugin
+  - dynamic provisioning 지원 (어드민의 개입없이 사용자가 volume 배포)
+  - 빠른 데이터 복제 가능
+  - ro/rw access mode 지원
+  - PV를 생성할 필요가 없음
+  - StorageClass (IOPS limit 제한가능) 
+- 반대로 static provisioning 이란?
+  - (1) PV 생성(=NFS에 볼륨을 생성한다)
+  - (2) PVC(사용자)가 rw/ro 모드로 볼륨이 필요해라고 PV에게 요청한다
+  - (3) PV 컨트롤러가 수행한다
+- Trident plug-in을 이용한 테스트
+  - NFS 가용성 테스트
+    - pod가 죽었을때, 새롭게 Trident 기동한후 이전의 storage로 생성된다.
+    - pod가 생기는 동시에 PV, PVC 생성됨 확인 
+  - H/W 장애 유발
+    - 노드 셧다운
+      - 자동으로 다른노드에 생성되는것 확인
+    - 네트워크 다운
+       - 네트워크 단절이 되면 nfs hang 현상이 발생 (실제 다 hang이 걸리게 됨)
+       - 네트워크 문제가 생겼던 pod만 에러발생되며, 다른 노드에서는 정상동작 확인
+       - defaul-option=hard_mount로 되어있으며, hang과 cpu 과부하가 발생하면 생김
+    - 스토리지 다운
+      - 컨트롤러를 이중화하였으며, second로 넘어가는것 확인
+</details>
 
 
 ## 2. IaaS에서 PaaS로의 고도화 여정
