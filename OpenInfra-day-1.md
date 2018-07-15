@@ -47,9 +47,8 @@
 이를 전체적으로 도아주는 "아코디언" 프로젝트를 설명하는 세미나다.
 
 [PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-iaas-paas)
-
 <details>
-    <summary>자세한 내용<summary>
+    <summary>내용 펼쳐보기</summary>
 
 - why?
   - 인프라 확장과 관리는 좋아졌지만, 소프트웨어 개발 비용은 절감되었을까?
@@ -72,36 +71,42 @@
 </details>
 
 ## 3. 오픈스택기반 온프레미스 및 멀티클라우드 연동 사례: IXcloud KDX
-> on-premise 기업들은 인프라환경 관리의 어려움, 자원추가에 따른 신속한 대응 어려움, cloud 환경 전환에 따른 어려움을 겪고 있다. 오픈스택 기반의 IX cloud에서는 기존의 on-premise를 유지하거나 축소하여, 일부를 cloud로 전환하는 작업을 설명한다.
+> on-premise 기업들은 "인프라 관리, 자원추가에 따른 신속한 대응, cloud 환경 전환"에 대해 어려움을 겪고 있다. <br>
+오픈스택 기반으로 한 IX cloud에서는 기존의 on-premise를 유지하거나 축소하여, 일부를 cloud로 전환하는 작업을 설명한다.
 
-- 정리
-    - iX cloud란?
-      - openstack 기반의 public cloud 서비스 제공
-      - sotrage, nwetwork, orchestration, backup, monitoring, firewall, multi-cloud(AWS, azure) 연동
-    - AWS와 아마존과 연결가능한 cloud storage를 제공한다.
-    - 왜 멀티클라우드가 필요할까?
-        - DDos 공격위험 감소 (다른 클라우드 환경에서 서비스 유지 가능)
-        - 시스템의 신뢰도 및 장애 발생 해소
-        - 서비스의 다양화 (벤더사 만의 특장점인 네트워크속도, 지역적 이슈 등)을 파악하여 최적화된 인프라 구성 가능
-    - Hybrid cloud (public 통신에서 private 통신으로의 전환)
-        - 현재 서비스 범위는 aws, ms, kdx로 제한한다.
-        - private 망을 통하지 않기때문에 높은 퍼포먼스를 획득한다.
-    - 네트워크 확장에 대한 구현방식 고려
-        - openstack이 아닌 site 영역(on-premise, AWS)이 있고, internal site(=openstack 기반) site 영역
-        - Layer-3 isolation 고려대상 (VRF)
-            - 각각의 독립된것과 hub는 vlan으로 구성 (?)
-        - 사용자와 네트워크 수에 따라서 관리포인트가 늘어나며,
-        - 내년쯤 상용예정 (IDC를 각 지역에...)
-    - DVR + KDX 사례
-      - 고객이 신청하면 인프라 차원에서 private 통신을 연결하게 되며, 어떻게 KDX 연결되는지에 대한 얘기
-        - 1. 오픈스택의 가상 라우터인 qrouter routing 설정 
-        - 2. vrf 설정 -> fhrp에 의한 ha 설정 -> vlan 인터페이스 할당
-        - 3. 서로간의 routing table을 교환하고, on-premise의 네트워크 서브net까지 통신가능하게 됨
+[PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-ixcloud-kdx)
+<details>
+    <summary>내용 펼쳐보기</summary>
 
+- why?
+  - on-premise 기업들은 "인프라 관리, 자원추가에 따른 신속한 대응, cloud 환경 전환"에 대해 어려움을 겪고 있다.
+- iX cloud란?
+  - 기존의 on-premise를 유지하거나 또는 축소하여, 일부를 cloud로 전환하는 솔루션
+  - openstack 기반의 public cloud 서비스 제공
+  - storage, network, orchestration, backup, monitoring, firewall, multi-cloud(AWS, azure) 연동
+  - AWS, 아마존과 연결가능한 cloud storage 제공
+- 왜 멀티클라우드가 필요할까?
+  - DDos 공격위험 감소 (다른 클라우드 환경에서 서비스 유지 가능)
+  - 시스템의 신뢰도 및 장애 발생 해소
+  - 서비스의 다양화 (벤더사 만의 특장점인 네트워크속도, 지역적 이슈 등)을 파악하여 최적화된 인프라 구성 가능
+- iX cloud 기능 설명
+  - Hybrid cloud
+    - public 통신에서 private 통신으로의 전환
+    - private 망을 통하지 않기때문에 높은 퍼포먼스를 획득
+    - 현재 서비스 범위는 aws, ms, kdx로 제한
+  - 네트워크 확장에 대한 구현방식 고려
+    - site연결은 external 영역(on-premise, AWS), internal 영역(openstack 기반) 으로 나눌수 있음
+    - 네트워크 가상화 관점에서 Layer-3 구성이 제일 관건
+      - isolation 고려대상 (Virtual Routing and Forwarding)
+      - 사용자와 네트워크 수에 따라서 관리포인트가 늘어나며, 내년쯤 사용화 예정
 
+</details>
 
 ## 4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안
 > 클라우드 성능을 올리기 위한 방법과, 보안을 위한 방화벽은 어떻게 구성하였는지 설명한다.
+
+<details>
+    <summary>내용 펼쳐보기</summary>
 
 - 정리
     - 클라우드의 성능을 어떻게 끌어올렸는지? 보안은?
@@ -131,6 +136,7 @@
      - Q&A
          - dpdk ovs는 안정성 이슈가 많다.
 
+</details>
 
 
 ## 5. TACO
