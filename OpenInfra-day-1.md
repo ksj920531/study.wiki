@@ -180,8 +180,8 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 
 <details>
    <summary>내용 펼쳐보기</summary>
-
 <br>
+
 - **발표자료 없음**
 - LBaaS 설명
   - Octavia 프로젝트는 LBaaS에서 파생되었다.
@@ -206,8 +206,8 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 
 <details>
    <summary>내용 펼쳐보기</summary>
-
 <br>
+
 - **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-arm
 - why?
   - 현재 데이터센터에 냉각비를 위한 전기세 비용이 매우 비싸다.
