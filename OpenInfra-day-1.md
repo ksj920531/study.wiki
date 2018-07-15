@@ -9,7 +9,7 @@
    <summary>내용 펼쳐보기</summary>
 <br>
 
-- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-kubernetes-volume
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-kubernetes-volume
 - why?
   - docker volume은 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어진다.
   - 외장스토리지를 사용하여 persistence를 지원해야한다.
@@ -51,8 +51,9 @@
 
 <details>
     <summary>내용 펼쳐보기</summary>
+<br>
 
-- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-iaas-paas
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-iaas-paas
 - why?
   - 인프라 확장과 관리는 좋아졌지만, 소프트웨어 개발 비용은 절감되었을까?
     - 노드에 설치하고 세팅하는 작업 필요함 (노드별 설정값 다름)
@@ -80,8 +81,9 @@
 
 <details>
     <summary>내용 펼쳐보기</summary>
+<br>
 
-- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-ixcloud-kdx
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-ixcloud-kdx
 - why?
   - on-premise 기업들은 "인프라 관리, 자원추가에 따른 신속한 대응, cloud 환경 전환"에 대해 어려움을 겪고 있다.
 - iX cloud란?
@@ -112,6 +114,7 @@
 
 <details>
     <summary>내용 펼쳐보기</summary>
+<br>
 
 - **발표자료 없음**
 - 클라우드 성능 향상
@@ -155,6 +158,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 <details>
    <summary>내용 펼쳐보기</summary>
 
+<br>
 - **발표자료 없음**
 - why?
   - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재한다. 
@@ -177,6 +181,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 <details>
    <summary>내용 펼쳐보기</summary>
 
+<br>
 - **발표자료 없음**
 - LBaaS 설명
   - Octavia 프로젝트는 LBaaS에서 파생되었다.
@@ -202,7 +207,8 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 <details>
    <summary>내용 펼쳐보기</summary>
 
-- ppt 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-arm
+<br>
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-arm
 - why?
   - 현재 데이터센터에 냉각비를 위한 전기세 비용이 매우 비싸다.
   - 클라우드로 소프트웨어 원가절감이 되었다면, 이제는 하드웨어 원가절감이 필요하다.
