@@ -87,7 +87,7 @@
 </details>
 <br><br>
 
-## 3. KuberMonkey를 통한 Chaos 엔지니어링 실전 운영하기
+### 3. KuberMonkey를 통한 Chaos 엔지니어링 실전 운영하기
 > 카오스 엔지니어링 기본 개념과, kubernates를 위한 kubeMonkey를 통해 클러스터의 pod를 삭제하여 장애복구 서비스를 실현해보는 세미나이다.
 
 <details>
@@ -126,17 +126,18 @@
   * Netflix 카오스 팀에 의해 만든 무료 전자책으로, 정의 및 운영 노하우가 녹아 있음
     * https://www.oreilly.com/webops-perf/free/chaos-engineering.csp
 
-
 </details>
 <br><br>
 
-## 4. 딥다이브: immutable Kubernetes architecture
-> 설명
+
+### 4. 딥다이브: immutable Kubernetes architecture
+> kubernates는 많은 기능과 버그픽스가 추가된 릴리즈가 3개월마다 발생하고 있고, 이런 업그레이드를 한번에 하게되면 예측할수없는 업그레이드를 겪게된다. 그래서 업그레이드 속도를 따라가면서, 보다 더 애자일하게 변경하기 위한 기술과 방법론들을 공유한다.
 
 <details>
   <summary>내용 정리</summary>
 <br>
 
+- **발표자료 없음**
 - 정리
     * linuxkit이 작년에 발표된 이후로 kubernetes 아키텍처 고민
     * 회사 자원을 사용하기때문에 public cloud(AKS, EKS, GKE)는 사용하고 있지 않음
