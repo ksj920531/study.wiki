@@ -139,8 +139,8 @@
 
 - **발표자료 없음**
 - why?
-  - 소프트웨어는 릴리즈 버전이 3개월마다 발생하며, 업그레이드를 한번에 하게되면 예측할수 없는 일을 겪게 된다.
-- 변경하기 위한 기술과 방법론 공유
+  - 소프트웨어 릴리즈버전이 빈번하게 생기며, 업그레이드를 한번에 하게되면 예측할수없는 일을 겪는다.
+- 업그레이드 속도를 따라가기 위한 기술과 방법론 공유
   * linuxkit이 작년에 발표된 이후로 kubernetes의 아키텍처를 고민
   * 회사 자원을 사용하기때문에 public cloud(AKS, EKS, GKE)는 사용하고 있지 않음
   * 관리 tool
@@ -154,58 +154,51 @@
         * kubeadm (범용성이 조금더 높음)
         * kubespray
   * by code
-        * 개발자들이 공감하는것: 시스템 및 응용프로그램을 여러번 업그레이드 한 서버
-        * 서버를 손으로 관리하다보니, 각각의 서버마다 조금씩 다르게 됨 (문제가 재현이 되지 않음)
-            * stage에서 재현할수없다면, production에서 해결하기 힘들어지는 문제
-        * 절차적 구조기반일수록, 실패시 특정이벤트가 무시될수 있음
-        * 오래된 서버와 새로운 서버에 적용된 패치가 다름
-            * [ex] 오래된 서버에는 patch 1~2까지 적용
-            * [ex] 새로운 서버에는 패치1+2+3+4까지 적용
-            * 오래된 서버를 주기적으로 제거하면, 테스트해야할 경우의수는 줄어들지 않을까?
+    * **개발자들이 공감하는것: 시스템 및 응용프로그램을 여러번 업그레이드 한 서버**
+    * 서버를 손으로 관리하다보니, 각각의 서버마다 조금씩 다르게 됨 (어떤서버에서는 문제가 재현되지 않음)
+    * 절차적 구조기반일수록, 실패시 특정이벤트가 무시될수 있음
+    * 오래된 서버와 새로운 서버에 적용된 패치가 다름
+      * 오래된 서버에는 patch 1+2 까지 적용
+      * 새로운 서버에는 patch 1+2+3+4 까지 적용
+      * 오래된 서버를 주기적으로 제거하면, 테스트해야할 경우의수는 줄어들지 않을까?
   * by image
-        * packer
-        * mutable vs immutable
-            * mutable 구조는, 업데이트 하기위해 사전에 어떤방법으로 해야하는지 알고있어야 함
-            * immutable한 방식은 삭제 -> 생성
-            * immutable: code와 data를 분리하기 위한것이다
-        * unikernel
-            * guestOS를 빼고 위에 컨테이너를 올린다고 생각하면된다
-            * 어디서 사용하고있나?
-                * 맥안에서 hyperkit이라는게 돌아가고있음
-                * vpn kit도 사용하고있다.
-            * 컨테이너 장점들을 많이 가져가서 학술적으론 관심을받았지만, 실제로 쓰기엔 사용성이 부족하다
-            * 2017년에 linuxkit이 나오면서,
-        * linuxkit
-            * code와 data가 확실하게 분리됨
-            * persistent storage를 위해서는 data는 추가적인 스토리지
-            * 주요커맨드: build, push, run
-            * on-boot (부팅후 일련의 작업들)
-            * linuxkit kubernetes onboot
-                * cloud init에서 조금무거워서 golang으로 쪼개서 metadata, mounts 등으로 쪼갬
-            * container os와 차이점은?
-                * core commiter가 linux-kit으로 변경하려고 한다.
+    * mutable vs immutable 방법 설명
+      * mutable 방법
+        * 업데이트 하기위해 사전에 어떤방법으로 해야하는지 알고있어야 함
+      * immutable 방법
+        * (1)삭제 (2)생성 순으로 한다.
+        * 코드와 데이터를 분리하기 위한것이다.
+    * unikernel
+      * guestOS를 빼고 위에 컨테이너를 올린다고 생각하면된다.
+      * 어디서 사용하고있나?
+        * 맥 안에서 hyperkit
+        * vpn kit
+      * 컨테이너 장점들을 많이 가져가서 관심을받았지만, 실제로 쓰기엔 사용성 부족
+      * 2017년에 linuxkit이 나오면서, 해당 기술을 
+    * linuxkit
+       * code와 data가 확실하게 분리됨
+       * persistent storage를 위해, data는 추가적인 스토리지 사용
+       * linuxkit kubernetes on-boot
+         * cloud init에서 조금무거워서 golang으로 쪼개서 metadata, mounts 등으로 쪼갬
   * 데모
-        * 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 보면된다.
-        * 맥에서는 docker run 옵션에서 ssh key를 주고, ssh를 통해 ctr 커맨드를 사용하고
-            * 그러니깐 결론적으로 pod 안의 컨테이너에 접속해서 kubectl을 사용한다는 얘기인거같음
-        * k8s infra는 immutable(code)
-        * k8s에 올라가는 app은 mutable (data) —> 네트워크처럼 static하게 가져갈 정보가 아닌거지
+    * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
+    * (2) pod에 접속해서 kubectl을 사용한다.
+    * (3) k8s infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
   * linux kit + k8s
-        * 노드 bootup시 해야할일
-            * master (kubeadm init) + node (kubadm join)
-        * node 삭제
-            * drain
-            * VM을 삭제한후 kubectl을 통해 노드 삭제한다.
-        * graceful 종료를 체크해야한다.
-            * tini라는 툴을 써서 다 종료하는 방법
-        * bootstrapping self hosting
-            * master 없이 self hosting만 남는다.
-            * (아…….. 설명이 무슨말인지 도통 못알아듣겠음)
-        * kubernetes는 immutable 할까?
-            * 오래된 k8s는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있음
-        * 아마 linux kernel의 버전이 4.9여야 제공을 할것이다.
-        * Q&A
-            * hyper kit 위에 linux kit이 돌아가는데, hyper kit은 VM이라고 생각하면되고 & VM안에서 kubeadmin 커맨드 통해서 join하고
-            * kubeadmin이 하는일이 이미지 떙겨오거나, certificate를 만드는데 <-- 이걸 손으로 한다면 kuberadmin이 없어도 됨
+    * 노드 bootup시 해야할일
+      * master에서 "kubeadm init" 필요
+      * node에서 "kubadm join" 필요
+    * node 삭제
+      * VM을 삭제한후 kubectl을 통해 노드 삭제
+    * graceful 종료 체크
+      * tini라는 툴을 써서 다 종료하는 방법도 있음
+    * bootstrapping self hosting
+      * master 없이 self hosting만 남음
+* 결론
+  * 오래된 kubernates는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있다.
+  * linux kernel의 버전이 4.9여야 제공한다.
+* Q&A
+  * kubeadmin이 하는일은?
+    * 이미지 pull하거나, certificate를 만드는데 사용 (직접 한다면 kuberadmin이 없어도 가능)
  
 </details>
