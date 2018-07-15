@@ -77,7 +77,7 @@
       * 필요한 인스턴스는 "master, node, auto-scailing" 필요
         * 사전지식 없을경우 kops 사용
       * 아마존의 EKS에서 master를 관리해주므로, 노드장비만 신경쓰면 된다.
-      * jenkins-X
+      * jenkinsX
         * gitOps를 사용해서 stage, production 환경에 배포 가능
           * 젠킨스 명령을 통해서 stage 완료되면 staging에 배포해주는 커맨드 지원
       * heapster: cpu 및 메모리 정보 모니터링
