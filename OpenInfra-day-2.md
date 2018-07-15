@@ -145,14 +145,10 @@
   * 회사 자원을 사용하기때문에 public cloud(AKS, EKS, GKE)는 사용하고 있지 않음
   * 관리 tool
      * (자유도 높음) public cloud > kubicorn = kops > kubespray > kubeadm (자유도 낮음)
-     * public cloud를 위한것
-        * AKS, EKS, GKE
-        * kubicorn, kops
-        * kubespray
-        * kubeadm
-      * private cloud를 위한것
-        * kubeadm (범용성이 조금더 높음)
-        * kubespray
+     * public cloud를 위한 툴
+        * kubicorn, kops, kubespray, kubeadm
+      * private cloud를 위한 툴
+        * kubeadm, kubespray
   * by code
     * **개발자들이 공감하는것: 시스템 및 응용프로그램을 여러번 업그레이드 한 서버**
     * 서버를 손으로 관리하다보니, 각각의 서버마다 조금씩 다르게 됨 (어떤서버에서는 문제가 재현되지 않음)
@@ -169,13 +165,10 @@
         * (1)삭제 (2)생성 순으로 한다.
         * 코드와 데이터를 분리하기 위한것이다.
     * unikernel
-      * guestOS를 빼고 위에 컨테이너를 올린다고 생각하면된다.
-      * 어디서 사용하고있나?
-        * 맥 안에서 hyperkit
-        * vpn kit
+      * guestOS를 빼고 위에 컨테이너를 올린다고 생각하면됨
       * 컨테이너 장점들을 많이 가져가서 관심을받았지만, 실제로 쓰기엔 사용성 부족
-      * 2017년에 linuxkit이 나오면서, 해당 기술을 
     * linuxkit
+       * 2017년에 linuxkit 나옴
        * code와 data가 확실하게 분리됨
        * persistent storage를 위해, data는 추가적인 스토리지 사용
        * linuxkit kubernetes on-boot
