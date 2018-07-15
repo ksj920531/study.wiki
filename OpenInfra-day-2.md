@@ -88,48 +88,45 @@
 <br><br>
 
 ## 3. KuberMonkey를 통한 Chaos 엔지니어링 실전 운영하기
-> 설명
+> 카오스 엔지니어링 기본 개념과, kubernates를 위한 kubeMonkey를 통해 클러스터의 pod를 삭제하여 장애복구 서비스를 실현해보는 세미나이다.
 
 <details>
   <summary>내용 정리</summary>
 <br>
 
-- 정리
-    * 실서비스에 장애를 주입하여, 출시전 테스트에서 드러나지 않은 아키텍처 상의 문제를 드러내는것
-    * 사례. github와 비슷한 gitlab에서 장애가 발생했는데, 트위터에 올려서 장애복구하는것을 보여줄게 라는 신뢰성을 보여줌
-    * [모든 회사에서 장애 사례들] github.com/danluu/post-morterms
-    * 장애가 났을땐 어떻게 해야되나?
-        * [1] 장애가 나더라도 신속한 복원 (아마존)
-            * 회사내의 자원을 일부러 없애는 테스트
-        * [2] Netflix
-            * 초기 자본이 없어서 AWS으로 시작했는데, 클라우드에서 실패를 많이 겪음
-            * 넷플릭스 내부에 Goriila, Kong을 사용
-            * 현재는 데이터센터 없이 동작중
-        * 하나의 region이 죽으면 2~3개의 IDC가 죽는다는걸 의미 (그럼 다른 region에서 돌아가야 한다)
-        * 개발자가 주로 테스트는 트래픽, 로드 부하를 주는 작업
-        * 여기서 Chaos Tool에서는 로드밸런서 뒤에 있는 서버를 죽이는 방법
-        * Choas 종류
-            * Chaos Gorilla
-                * Zone Fail
-            * Chaos Kong
-                * Region Fail
-    * 전제조건
-        * Cloud에서 유동성있게 가능 (실제 물리서버는 개발자가 끄고 켤수는 없자나)
-        * DevOps 필요 (인프라 환경 자동화)
-        * Micro Service가 있다면 적절한 환경
-    * 참고 링크
-        * http://principlesofchaos.org
-        * 전자책이 있으니 참고 (#포토)
-            * 바로 도입하는것이 아니라 책의 9-chapter에 보면 단계별로 도입하라는 내용이 있음
-    * Demo
-        * 카오스몽키 (인스턴스 레벨에서 서버를 죽이는)
-            * JAVA로 만들어져있고, 컨테이너들이 있는 클러스터에 배포한다.
-            * 모니터링이나 그런건 지원안함
-            * Spinnaker에 카우스몽키 툴을 넣었음
-        * KubeMonkey (쿠버네티스를 위한 Chaos)
-            * 간단하게 pot만 죽이는 경우
-            * pod을 죽였는데, 서비스는 잘돌아간다 (?) 내가 잘못들은거같음….. <—————————————
-    * www.facebook.com/groups/chaosengkorea
+- **발표자료 없음**
+- 카오스 엔지니어링이란?
+  - production 서비스에서 각종 장애를 견딜수있는지, 신뢰성 확보를 위해 실험하는 분야이다.
+  - 즉, 시스템 장애를 미리 탐지하여 복원성 높은 아키텍처를 구성하는 방안이다.
+- 신뢰성 확보를 위한 설명
+  * 실서비스에 장애를 주입하여, 출시전 테스트에서 드러나지 않은 아키텍처 상의 문제를 드러낸다.
+  * **모든 회사의 장애:** github.com/danluu/post-morterms
+  * 사례
+    * [1] 아마존은 장애가 나더라도 신속한 복원 수행
+      * 회사내의 자원을 일부러 없애는 테스트 진행함
+    * [2] Netflix
+       * 초기 자본이 없어서 AWS으로 시작했는데, 클라우드에서 실패를 많이 겪음
+       * 넷플릭스 내부에 Goriila, Kong을 사용
+       * 현재는 데이터센터 없이 동작중
+  * 개발자가 주로 테스트는 트래픽, 로드 부하를 주는 작업
+  * 여기서 Chaos Tool에서는 로드밸런서 뒤에 있는 서버를 죽이는 방법
+* Choas 종류
+  * Chaos Gorilla: Zone Fail
+  * Chaos Kong: Region Fail
+    * (하나의 region이 죽으면 2~3개의 IDC가 죽는다는걸 의미)
+  * Chaos Monkey: 인스턴스 레벨
+    * JAVA로 만들어져있고, 컨테이너들이 있는 클러스터에 배포함
+    * 모니터링 지원 안함
+    * Spinnaker에 카우스몽키 툴을 넣었음
+* 적용하기 위한 전제조건
+  * Cloud에서 유동성있게 가능하지만, 실제 물리서버에서는 번거로움.
+  * 인프라 환경에 대한 자동화 필요
+* 참고 링크
+  * http://principlesofchaos.org
+  * Netflix 카오스 팀에 의해 만든 무료 전자책으로, 정의 및 운영 노하우가 녹아 있음
+    * https://www.oreilly.com/webops-perf/free/chaos-engineering.csp
+
+
 </details>
 <br><br>
 
