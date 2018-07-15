@@ -42,7 +42,7 @@
 </details>
 <br><br>
 
-### 2. K8s: User Groups 공동 워크샵 + 실 업무에 사용해보는 Kubernetes
+### 2. kubernates: User Groups 공동 워크샵 + 실 업무에 사용해보는 Kubernetes
 > kubernates 전반적인 설명과, kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
 
 <details>
@@ -58,7 +58,7 @@
     * 노드에 root 권한 필요
     * 몇개의 thread로 돌릴지 설정 가능
     * 설치까지 약 7분 소요
-  * k8s-cluster.yml
+  * kubernates-cluster.yml
     * kube_service_addresses: 물리 ip가 아닌 virtual ip를 넣어야 한다.
   * User group
     * DB접속시 ip, port 어떻게 관리? DNS 기반으로 연결하려면?
@@ -183,8 +183,8 @@
   * 데모
     * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
     * (2) pod에 접속해서 kubectl을 사용한다.
-    * (3) k8s infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
-  * linux kit + k8s
+    * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
+  * linux kit + kubernates
     * 노드 bootup시 해야할일
       * master에서 "kubeadm init" 필요
       * node에서 "kubadm join" 필요
