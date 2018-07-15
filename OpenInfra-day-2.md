@@ -1,14 +1,5 @@
 ## 세션 정리
-> 둘째날에는 kubernate 관련 세미나들이 많았습니다. <br>세션정리 및 ppt 파일 첨부합니다 :)
-
-- ppt 첨부
-
-|세션명|PPT|
-|----|---|
-|1. Mesos to Kubernetes, cloud native 서비스를 위한 여정||
-|2. Kubicorn - Building Simple Kubernetes Infrastructure||
-|3. KuberMonkey를 통한 Chaos 엔지니어링 실전 운영하기||
-|4. 딥다이브: immutable Kubernetes architecture||
+> 둘째날에는 kubernate 관련 세미나들이 많았습니다. 세션정리 및 ppt 파일 첨부합니다.
 
 ***
 
