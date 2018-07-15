@@ -131,27 +131,29 @@
 
 
 ### 4. 딥다이브: immutable Kubernetes architecture
-> kubernates는 많은 기능과 버그픽스가 추가된 릴리즈가 3개월마다 발생하고 있고, 이런 업그레이드를 한번에 하게되면 예측할수없는 업그레이드를 겪게된다. 그래서 업그레이드 속도를 따라가면서, 보다 더 애자일하게 변경하기 위한 기술과 방법론들을 공유한다.
+> kubernates는 많은 기능과 버그픽스가 추가된 릴리즈가 3개월마다 발생하고 있고, 이런 업그레이드를 한번에 하게되면 예측할수없는 업그레이드를 겪게된다. 그래서 업그레이드 속도를 따라가면서, 애자일하게 변경하기 위한 기술과 방법론들을 공유한다.
 
 <details>
   <summary>내용 정리</summary>
 <br>
 
 - **발표자료 없음**
-- 정리
-    * linuxkit이 작년에 발표된 이후로 kubernetes 아키텍처 고민
-    * 회사 자원을 사용하기때문에 public cloud(AKS, EKS, GKE)는 사용하고 있지 않음
-    * 관리 tool
-        * (자유도) public cloud > kubicorn, kops > kubespray > kubeadm
-        * public cloud
-            * AKS, EKS, GKE
-            * kubicorn, kops
-            * kubespray
-            * kubeadm
-        * private cloud
-            * kubeadm (범용성이 조금더 높음)
-            * kubespray
-    * by code
+- why?
+  - 소프트웨어는 릴리즈 버전이 3개월마다 발생하며, 업그레이드를 한번에 하게되면 예측할수 없는 일을 겪게 된다.
+- 변경하기 위한 기술과 방법론 공유
+  * linuxkit이 작년에 발표된 이후로 kubernetes의 아키텍처를 고민
+  * 회사 자원을 사용하기때문에 public cloud(AKS, EKS, GKE)는 사용하고 있지 않음
+  * 관리 tool
+     * (자유도 높음) public cloud > kubicorn = kops > kubespray > kubeadm (자유도 낮음)
+     * public cloud를 위한것
+        * AKS, EKS, GKE
+        * kubicorn, kops
+        * kubespray
+        * kubeadm
+      * private cloud를 위한것
+        * kubeadm (범용성이 조금더 높음)
+        * kubespray
+  * by code
         * 개발자들이 공감하는것: 시스템 및 응용프로그램을 여러번 업그레이드 한 서버
         * 서버를 손으로 관리하다보니, 각각의 서버마다 조금씩 다르게 됨 (문제가 재현이 되지 않음)
             * stage에서 재현할수없다면, production에서 해결하기 힘들어지는 문제
@@ -160,7 +162,7 @@
             * [ex] 오래된 서버에는 patch 1~2까지 적용
             * [ex] 새로운 서버에는 패치1+2+3+4까지 적용
             * 오래된 서버를 주기적으로 제거하면, 테스트해야할 경우의수는 줄어들지 않을까?
-    * by image
+  * by image
         * packer
         * mutable vs immutable
             * mutable 구조는, 업데이트 하기위해 사전에 어떤방법으로 해야하는지 알고있어야 함
@@ -182,13 +184,13 @@
                 * cloud init에서 조금무거워서 golang으로 쪼개서 metadata, mounts 등으로 쪼갬
             * container os와 차이점은?
                 * core commiter가 linux-kit으로 변경하려고 한다.
-    * 데모
+  * 데모
         * 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 보면된다.
         * 맥에서는 docker run 옵션에서 ssh key를 주고, ssh를 통해 ctr 커맨드를 사용하고
             * 그러니깐 결론적으로 pod 안의 컨테이너에 접속해서 kubectl을 사용한다는 얘기인거같음
         * k8s infra는 immutable(code)
         * k8s에 올라가는 app은 mutable (data) —> 네트워크처럼 static하게 가져갈 정보가 아닌거지
-    * linux kit + k8s
+  * linux kit + k8s
         * 노드 bootup시 해야할일
             * master (kubeadm init) + node (kubadm join)
         * node 삭제
@@ -205,7 +207,5 @@
         * Q&A
             * hyper kit 위에 linux kit이 돌아가는데, hyper kit은 VM이라고 생각하면되고 & VM안에서 kubeadmin 커맨드 통해서 join하고
             * kubeadmin이 하는일이 이미지 떙겨오거나, certificate를 만드는데 <-- 이걸 손으로 한다면 kuberadmin이 없어도 됨
-    * Q&A
-        * 맥에서 네트워크에 접근할수없어서 vpan을 통해 네트워크를 관리하고 있음
-
+ 
 </details>
