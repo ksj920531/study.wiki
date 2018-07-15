@@ -2,13 +2,14 @@
 
 ***
 
-## 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
+### 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
 > Docker Volume은 디폴트로 로컬디스크에 저장되므로 호스트 장애시 데이터 유실로 이루어질수 있다. 그래서 persistence를 위해 외장스토리지(NetApp docker volume plugin. Trident)를 사용하여, kubernate 환경에서 배포 및 관리하는 세미나이다.<br>
 
-[PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-kubernetes-volume)
 <details>
    <summary>내용 펼쳐보기</summary>
+<br>
 
+- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-kubernetes-volume
 - why?
   - docker volume은 로컬디스크에 저장되므로, 호스트 장애시 데이터 유실로 이루어진다.
   - 외장스토리지를 사용하여 persistence를 지원해야한다.
@@ -41,15 +42,17 @@
       - 컨트롤러를 이중화하였으며, second로 넘어가는것 확인
 </details>
 
+<br><br>
 
-## 2. IaaS에서 PaaS로의 고도화 여정
+### 2. IaaS에서 PaaS로의 고도화 여정
 > 인프라 확장과 관리는 좋아졌지만, 개발자 관점에서는 "개발, 테스트, 운영환경 간 호환성 문제" 등의 불편함들이 있다. 왜냐하면 컨테이너 환경으로 가기위해서는 docker, kubernates 등 사전지식이 필요하고, PaaS를 위해 모니터링, 관리, 형상관리 및 배포도구가 필요하기 때문이다. <br>
 이를 전체적으로 도아주는 "아코디언" 프로젝트를 설명하는 세미나다.
 
-[PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-iaas-paas)
+
 <details>
     <summary>내용 펼쳐보기</summary>
 
+- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-iaas-paas
 - why?
   - 인프라 확장과 관리는 좋아졌지만, 소프트웨어 개발 비용은 절감되었을까?
     - 노드에 설치하고 세팅하는 작업 필요함 (노드별 설정값 다름)
@@ -69,15 +72,17 @@
   - private & public 클라우드 지원
 
 </details>
+<br><br>
 
-## 3. 오픈스택기반 온프레미스 및 멀티클라우드 연동 사례: IXcloud KDX
+
+### 3. 오픈스택기반 온프레미스 및 멀티클라우드 연동 사례: IXcloud KDX
 > on-premise 기업들은 "인프라 관리, 자원추가에 따른 신속한 대응, cloud 환경 전환"에 대해 어려움을 겪고 있다. <br>
 오픈스택 기반으로 한 IX cloud에서는 기존의 on-premise를 유지하거나 축소하여, 일부를 cloud로 전환하는 작업을 설명한다.
 
-[PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-ixcloud-kdx)
 <details>
     <summary>내용 펼쳐보기</summary>
 
+- PPT 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-ixcloud-kdx
 - why?
   - on-premise 기업들은 "인프라 관리, 자원추가에 따른 신속한 대응, cloud 환경 전환"에 대해 어려움을 겪고 있다.
 - iX cloud란?
@@ -101,14 +106,15 @@
       - 사용자와 네트워크 수에 따라서 관리포인트가 늘어나며, 내년쯤 사용화 예정
 
 </details>
+<br><br>
 
-## 4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안
+### 4. 넷마블의 cloud 환경에서의 보안과 네트워크 성능 보안
 > 클라우드 성능을 올리기 위한 방법, 보안을 위해 어떻게 방화벽을 구성하였는지에 대한 세미나이다.
 
-**발표자료 업로드 X**
 <details>
     <summary>내용 펼쳐보기</summary>
 
+- **발표자료 없음**
 - 클라우드 성능 향상
   - 초기에는 "Linux Bridge + open vSwitch"로 사용했지만, 게임은 고성능 패킷처리로 인해 DPDK-OVS 사용
   - 용어 설명
@@ -141,15 +147,16 @@
     - cache entry가 560MB 정도 잡았기에, 2배 늘린다고 해서 메모리에 큰 위혐 주지않음
 
 </details>
+<br><br>
 
-
-## 5. TACO
+### 5. TACO
 > "TACO"는 기존의 오픈스택이 가진 복잡성을 해결하기 위해 만든 프로젝트이다. <br>
 TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA 안전성)를 지원하며 안정적인 오픈스택을 제공한다.
   
 <details>
    <summary>내용 펼쳐보기</summary>
 
+- **발표자료 없음**
 - why?
   - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재한다. 
     - 네트워크 설정값을 어떻게 구성할지 등에 대한 고민
@@ -163,6 +170,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
   - CD
     - 배포툴은 Ariship의 armada 사용
 </details>
+<br><br>
 
 ## 6. Neutron LBaaS 어디까지 왔니? Octavia 소개
 > 오픈스택에서 로드밸런스 솔루션을 위한 octavia 설명이다.
@@ -170,6 +178,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
 <details>
    <summary>내용 펼쳐보기</summary>
 
+- **발표자료 없음**
 - LBaaS 설명
   - Octavia 프로젝트는 LBaaS에서 파생되었다.
     - 디바이스 드라이버는 HAProxy
@@ -186,15 +195,15 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
   - VM 하나당 proxy 생성
 
 </details>
-
+<br><br>
 
 ## 7. 컨테이너 시대에 딱 맞는 매니코어 기반의 ARM 서버
 > 컨테이너 기반의 클라우드로 소프트웨어 원가절감이 되었다면, 이제는 하드웨어 원가절감을 위해서 저전력 ARM 서버를 만든 세미나이다. 
 
-[PPT 참고](https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-arm)
 <details>
    <summary>내용 펼쳐보기</summary>
 
+- ppt 파일: https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-arm
 - why?
   - 현재 데이터센터에 냉각비를 위한 전기세 비용이 매우 비싸다.
   - 클라우드로 소프트웨어 원가절감이 되었다면, 이제는 하드웨어 원가절감이 필요하다.
