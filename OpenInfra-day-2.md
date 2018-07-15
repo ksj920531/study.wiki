@@ -42,7 +42,7 @@
 </details>
 <br><br>
 
-### 2. Kubernetes User Group: Kubernetes for Beginner
+### 2. K8s: User Groups 공동 워크샵 + 실 업무에 사용해보는 Kubernetes
 > kubernates 전반적인 설명과, kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
 
 <details>
