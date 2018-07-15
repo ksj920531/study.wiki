@@ -8,7 +8,7 @@
 > cloud native 어플리케이션 설계시 고려되어야 할 것들에 대해 공유하는 세미나다.
 
 <details>
-  <summary>
+  <summary>내용 정리</summary>
 <br>
 
 * **발표자료 없음**
@@ -46,7 +46,7 @@
 > 설명
 
 <details>
-  <summary>
+  <summary>내용 정리</summary>
 <br>
 
 - 정리
@@ -101,7 +101,7 @@
 > 설명
 
 <details>
-  <summary>
+  <summary>내용 정리</summary>
 <br>
 
 - 정리
@@ -147,7 +147,7 @@
 > 설명
 
 <details>
-  <summary>
+  <summary>내용 정리</summary>
 <br>
 
 - 정리
