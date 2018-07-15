@@ -23,7 +23,7 @@
       * pod가 떠있는 ip, port 없이도 웹으로 접속가능 (local로 port-forwarding 통해서 가능)
       * 장애복구시 등급이 높은 애들부터 살리기 유용
 * cloud native 어플리케이션 설계시 고려되어야할 항목
-  * kubernates가 서비스와 replica 정보를 가질수있으니, 유레카 없어도 가능하다.
+  * kubernates가 서비스와 replica 정보를 가질수있으니, 유레카 없이도 가능하다.
   * pod 컨테이너끼리 볼륨 share 가능
   * 컨테이너 설계
     * 오케스트레이트가 pod 상태 볼수있는 기능 필요
