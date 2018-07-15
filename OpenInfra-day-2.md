@@ -8,7 +8,7 @@
 > cloud native 어플리케이션 설계시 고려되어야 할 것들에 대해 공유하는 세미나다.
 
 <details>
-  <summary>내용 정리</summary>
+  <summary>내용 펼쳐보기</summary>
 <br>
 
 * **발표자료 없음**
@@ -43,56 +43,46 @@
 <br><br>
 
 ### 2. Kubicorn - Building Simple Kubernetes Infrastructure
-> 설명
+> kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
 
 <details>
   <summary>내용 정리</summary>
 <br>
 
-- 정리
-    * 쿠버네티스 구조
-    * kuberspray
-        * 아무것도 모르는 상태에서 쿠버네티스 설치 적절 (ansible로 구성)
-        * 노드에 root 권한 필요
-        * ansible이기 때문에 모든 노드에 python 필요
-        * 몇개의 thread로 돌릴지 설정가능 (설치까지는 약 7분정도 걸림)
-    * k8s-cluster.yml
-        * kube_service_addresses: 물리 ip가 아닌 virtual ip를 넣어야 한다.
-        * kube_pods_subnet:
-    * User group
-      * DB접속시 ip, port 어떻게 관리? DNS 기반으로 연결하려면?
-      * 사용량이 급증했을떈?
-      * 어플레킹션을 멀티 인스턴스로 띄우고 로드밸런서로 연결하는 방법은?
-      * master 3대, 노드 4댕
-      * RSVP DM 배포 yaml
-        * DB를 찾아가기위해 label 값으로 설정
-        * service-port
-        * target-port: db port
-        * affinity의 podAntiAffinity의 requiredDuringScehdulingignoredDuring… 옵션이 있음
-            * 해당 노드에 db가 running중이면 피해라.
-    * 배포가 완료되면
-        * 서비스 ip (클러스터 ip) - 물리노드 ip가 아님
-        * 컨테이너 ip
-    * 도커이미지에 python3:-alpine (가벼운거 넣음)
-    * Ingress Controller로 요청 -> ingress 통해서 -> 서비스 -> 하나는 01-web 또다른 하나는 04-web (ngix나 reverse-proxy로 되어있음)
-    * 실습
-        * github.com/seungkyua/rsvpapp.gi
-        * rsvp-web을 띄워도 node-ip:node-port로 접속 (ssl 설정 불가능)
-        * ingress가 떠있는 컨트롤이 있으면, 도메인을 가지고 들어올수있음 (ssl 설정 가능)
-            * pod 2개가 있으면 로드벨런스가 자동으로 접속해준다.
-        * kubernates korea user group (www.facebook.com/groups/k8skr/
-    * Q&A
-        * ingress 컨트롤은 멀티 pod의 namespace를 다 볼수있다 (제한할수도 있고)
+* **발표자료 없음**
+* why?
+  * 쿠버네티스를 사용하기 위해서는 사전지식이 필요하지만, 설치 및 관리를 쉽게해주기 위해 "kubicorn" 프로젝트를 개발하였다.
+* kubicorn 기능 설명
+  * kuberspray
+    * 사전지식이 없을경우 kubernates 설치 도움 (ansible로 구성)
+    * 노드에 root 권한 필요
+    * 몇개의 thread로 돌릴지 설정 가능
+    * 설치까지 약 7분 소요
+  * k8s-cluster.yml
+    * kube_service_addresses: 물리 ip가 아닌 virtual ip를 넣어야 한다.
+  * User group
+    * DB접속시 ip, port 어떻게 관리? DNS 기반으로 연결하려면?
+    * 사용량이 급증했을떈? 로드밸런서로 연결하는 방법은?
+    * master 3대, 노드 4대로 구성
+    * RSVP DM 배포 yaml 설정
+      * DB를 찾기위한 label 설정
+      * service-port, target-port 설정
+    * 도커이미지에 python을 포함시켜야 해서, 가벼운 python3:-alpine 추가
+    * 데모 시연
+      * github.com/seungkyua/rsvpapp.gi 참고
+      * rsvp-web을 띄워도 node-ip:node-port로 접속 (ssl 설정 불가능)
+      * ingress가 떠있는 컨트롤이 있으면, 도메인을 가지고 들어올수있음 (ssl 설정 가능)
+        * pod 2개가 있으면 로드밸런스가 자동으로 접속해준다.
     * kops를 활용한 클러스터 운영 및 CI/CD 배포 방법
-      * 필요한 인스턴스
-        * master, node, 오토 스케일링이 필요하니깐 EBS(?)
-      * 이런거 다모르겠으면? kops를 사용해라
-      * 아마존에서 EKS라는것으로 마스터노드를 관리해주므로, 우리는 노드장비만 신경써라 (시간당 0.2달러, 120시간 돌렸을시 32달러)
-      * 젠킨스 X
-        * 쿠버네티스를 위한 빌드 배포 플랫폼
-        * gitOps를 사용해서 stage, production 환경에 배포 해줌
+      * 필요한 인스턴스는 "master, node, auto-scailing" 필요
+        * 사전지식 없을경우 kops 사용
+      * 아마존의 EKS에서 master를 관리해주므로, 노드장비만 신경쓰면 된다.
+      * jenkins-X
+        * gitOps를 사용해서 stage, production 환경에 배포 가능
           * 젠킨스 명령을 통해서 stage 완료되면 staging에 배포해주는 커맨드 지원
       * heapster: cpu 및 메모리 정보 모니터링
+    * Q&A
+      * ingress 컨트롤은 멀티 pod의 namespace를 다 볼수있다. (제한하는것도 가능)
 
 </details>
 <br><br>
