@@ -172,11 +172,7 @@
        * code와 data가 확실하게 분리됨
        * persistent storage를 위해, data는 추가적인 스토리지 사용
        * linuxkit kubernetes on-boot
-         * cloud init에서 조금무거워서 golang으로 쪼개서 metadata, mounts 등으로 쪼갬
-  * 데모
-    * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
-    * (2) pod에 접속해서 kubectl을 사용한다.
-    * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
+         * cloud init에서 조금무거워서 golang으로 쪼개서 metadata, mounts등 으로 분리
   * linux kit + kubernates
     * 노드 bootup시 해야할일
       * master에서 "kubeadm init" 필요
@@ -187,6 +183,10 @@
       * tini라는 툴을 써서 다 종료하는 방법도 있음
     * bootstrapping self hosting
       * master 없이 self hosting만 남음
+  * 데모
+    * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
+    * (2) pod에 접속해서 kubectl을 사용한다.
+    * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
 * 결론
   * 오래된 kubernates는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있다.
   * linux kernel의 버전이 4.9여야 제공한다.
