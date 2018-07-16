@@ -189,6 +189,6 @@
   * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
 * 결론
   * 오래된 kubernates는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있다.
-  * linux kernel의 버전이 4.9여야 제공한다.
+  * linuxkit은 kernel 버전이 4.9이상 지원가능
  
 </details>
