@@ -46,7 +46,7 @@
 > kubernates 전반적인 설명과, kubernates를 쉽게 관리해주는 "kubicorn" 프로젝트에 대한 설명이다.
 
 <details>
-  <summary>내용 정리</summary>
+  <summary>내용 펼쳐보기</summary>
 <br>
 
 * **발표자료 없음**
@@ -91,7 +91,7 @@
 > 카오스 엔지니어링 기본 개념과, kubernates를 위한 kubeMonkey를 통해 클러스터의 pod를 삭제하여 장애복구 서비스를 실현해보는 세미나이다.
 
 <details>
-  <summary>내용 정리</summary>
+  <summary>내용 펼쳐보기</summary>
 <br>
 
 - **발표자료 없음**
@@ -134,7 +134,7 @@
 > kubernates는 많은 기능과 버그픽스가 추가된 릴리즈가 3개월마다 발생하고 있고, 이런 업그레이드를 한번에 하게되면 예측할수없는 업그레이드를 겪게된다. 그래서 업그레이드 속도를 따라가면서, 애자일하게 변경하기 위한 기술과 방법론들을 공유한다.
 
 <details>
-  <summary>내용 정리</summary>
+  <summary>내용 펼쳐보기</summary>
 <br>
 
 - **발표자료 없음**
