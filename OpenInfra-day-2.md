@@ -11,7 +11,7 @@
   <summary>내용 펼쳐보기</summary>
 <br>
 
-* **발표자료 없음**
+* **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-day-2-e5-mesos-to-kubernetes-cloud-native
 * mesos, kubernetes 설명
   * mesosphere은 신규버전 서비스를 위해서 DC/OS로 구성 필요
   * kuberates에 동작하면 마이그레이션 편한 장점
@@ -49,7 +49,8 @@
   <summary>내용 펼쳐보기</summary>
 <br>
 
-* **발표자료 없음**
+* **발표자료1:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-k8s-workshop-kubernetes-for-beginner
+* **발표자료2:** https://github.com/jgkong/kubernetes-handson
 * why?
   * 쿠버네티스를 사용하기 위해서는 사전지식이 필요하지만, 설치 및 관리를 쉽게해주기 위해 "kubicorn" 프로젝트를 개발하였다.
 * kubicorn 기능 설명
@@ -137,7 +138,7 @@
   <summary>내용 펼쳐보기</summary>
 <br>
 
-- **발표자료 없음**
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-day-2-e4-immutable-kubernetes-architecture
 - why?
   - 소프트웨어 릴리즈버전이 빈번하게 생기며, 업그레이드를 한번에 하게되면 예측할수없는 일을 겪는다.
 - 업그레이드 속도를 따라가기 위한 기술과 방법론 공유
