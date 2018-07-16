@@ -69,11 +69,6 @@
       * DB를 찾기위한 label 설정
       * service-port, target-port 설정
     * 도커이미지에 python을 포함시켜야 해서, 가벼운 python3:-alpine 추가
-* 데모 시연
-  * github.com/seungkyua/rsvpapp.gi 참고
-  * rsvp-web을 띄워도 node-ip:node-port로 접속 (ssl 설정 불가능)
-  * ingress가 떠있는 컨트롤이 있으면, 도메인을 가지고 들어올수있음 (ssl 설정 가능)
-    * pod 2개가 있으면 로드밸런스가 자동으로 접속해준다.
 * kops를 활용한 클러스터 운영 및 CI/CD 배포 방법
   * 필요한 인스턴스는 "master, node, auto-scailing" 필요
     * 사전지식 없을경우 kops 사용
@@ -81,6 +76,11 @@
   * jenkinsX
     * gitOps를 사용해서 stage, production 환경에 배포 가능
       * 젠킨스 명령을 통해서 stage 완료되면 staging에 배포해주는 커맨드 지원
+* 데모 시연
+  * github.com/seungkyua/rsvpapp.gi 참고
+  * rsvp-web을 띄워도 node-ip:node-port로 접속 (ssl 설정 불가능)
+  * ingress가 떠있는 컨트롤이 있으면, 도메인을 가지고 들어올수있음 (ssl 설정 가능)
+    * pod 2개가 있으면 로드밸런스가 자동으로 접속해준다.
 * Q&A
   * ingress 컨트롤은 멀티 pod의 namespace를 다 볼수있다. (제한하는것도 가능)
 
