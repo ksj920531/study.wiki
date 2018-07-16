@@ -77,7 +77,7 @@
     * gitOps를 사용해서 stage, production 환경에 배포 가능
       * 젠킨스 명령을 통해서 stage 완료되면 staging에 배포해주는 커맨드 지원
 * 데모 시연
-  * github.com/seungkyua/rsvpapp.gi 참고
+  * https://github.com/seungkyua/rsvpapp 참고
   * rsvp-web을 띄워도 node-ip:node-port로 접속 (ssl 설정 불가능)
   * ingress가 떠있는 컨트롤이 있으면, 도메인을 가지고 들어올수있음 (ssl 설정 가능)
     * pod 2개가 있으면 로드밸런스가 자동으로 접속해준다.
