@@ -1,2 +1,3 @@
 * 컨퍼런스
-  * OpenIfra
+  * OpenInfra-day1
+  * OpenInfra-day2
