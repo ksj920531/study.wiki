@@ -1,5 +1,5 @@
 > 둘째날에는 kubernate 관련 세미나들이 많았습니다. 세션정리 및 ppt 파일 첨부합니다.
-- 스케줄표 참고: https://www.openinfradays.kr/
+- 스케줄표 참고: https://www.openinfradays.kr/#schedule
 <br>
 
 ***
