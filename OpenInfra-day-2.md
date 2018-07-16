@@ -183,10 +183,10 @@
       * tini라는 툴을 써서 다 종료하는 방법도 있음
     * bootstrapping self hosting
       * master 없이 self hosting만 남음
-  * 데모
-    * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
-    * (2) pod에 접속해서 kubectl을 사용한다.
-    * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
+* 데모
+  * (1) 패키지들을 여기저기서 땡겨와서 rootfs로 함축한다고 본다.
+  * (2) pod에 접속해서 kubectl을 사용한다.
+  * (3) kubernates infra는 immutable(code) + 위에 올라가는 app은 mutable(data)
 * 결론
   * 오래된 kubernates는 지우고, 새로운 클러스터를 만드는 방법으로 생각하고있다.
   * linux kernel의 버전이 4.9여야 제공한다.
