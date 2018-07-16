@@ -1,5 +1,8 @@
 > 첫날에는 오픈스택과 관련한 세미나들이 많았습니다. <br>모두 kubernate 기반으로 동작하는 패키지이며, 세션정리 및 ppt 파일 첨부합니다.
 
+- 스케줄표 참고: https://www.openinfradays.kr/
+<br>
+
 ***
 
 ### 1. kubernate 환경에서의 volume 배포와 데이터 관리의 유연성 확보
