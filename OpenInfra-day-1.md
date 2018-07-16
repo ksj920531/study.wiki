@@ -119,7 +119,7 @@
     <summary>내용 펼쳐보기</summary>
 <br>
 
-- **발표자료 없음**
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-cloud-xfw-dpdk-ovs
 - 클라우드 성능 향상
   - 초기에는 "Linux Bridge + open vSwitch"로 사용했지만, 게임은 고성능 패킷처리로 인해 DPDK-OVS 사용
   - 용어 설명
@@ -162,7 +162,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
    <summary>내용 펼쳐보기</summary>
 <br>
 
-- **발표자료 없음**
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-1-taco-skt-all-container-openstack-cloud-native
 - why?
   - 오픈스택 사용에 있어서 구축과정과 문제점들이 존재한다. 
     - 네트워크 설정값을 어떻게 구성할지 등에 대한 고민
@@ -185,7 +185,7 @@ TACO는 설정이나 소프트웨어 변경에 대한 자동테스트(기능, HA
    <summary>내용 펼쳐보기</summary>
 <br>
 
-- **발표자료 없음**
+- **발표자료:** https://www.slideshare.net/openstack_kr/openinfra-days-korea-2018-track-2-neutron-lbaas-octavia
 - LBaaS 설명
   - Octavia 프로젝트는 LBaaS에서 파생되었다.
     - 디바이스 드라이버는 HAProxy
